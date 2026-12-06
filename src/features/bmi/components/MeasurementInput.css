@@ -1,0 +1,77 @@
+.measurement-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-100);
+    min-width: 0;
+}
+
+.measurement-input__label {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-grey-500);
+}
+
+.measurement-input__field {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-200);
+    padding: var(--spacing-300);
+    border: 1px solid var(--color-grey-500);
+    border-radius: 0.75rem;
+    background-color: var(--color-white);
+}
+
+.measurement-input__control {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-120);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-blue-900);
+}
+
+.measurement-input__control::placeholder {
+    color: var(--color-grey-500);
+    opacity: 1;
+}
+
+.measurement-input__unit {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-120);
+    letter-spacing: var(--letter-spacing-tight);
+    color: var(--color-blue-500);
+    flex-shrink: 0;
+}
+
+/* Interactive States */
+
+.measurement-input__field:hover {
+    border-color: var(--color-blue-500);
+}
+
+.measurement-input__field:focus-within {
+    border-color: var(--color-blue-500);
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+}
+
+.measurement-input__control:focus {
+    outline: none;
+}
+
+/* Remove native number spinners */
+
+.measurement-input__control[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.measurement-input__control::-webkit-inner-spin-button,
+.measurement-input__control::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
