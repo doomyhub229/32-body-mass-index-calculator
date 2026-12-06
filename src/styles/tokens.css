@@ -1,0 +1,73 @@
+:root {
+    /* ========================
+       COLORS
+    ======================== */
+
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    /* Grey */
+    --color-grey-500: #5e6e85;
+    --color-grey-300: #acc1de;
+
+    /* Blue */
+    --color-blue-900: #253347;
+    --color-blue-500: #345ff6;
+    --color-blue-300: #b3d3f1;
+    --color-blue-100: #e1e7fe;
+
+    /* Gradient */
+    --gradient-1: linear-gradient(
+        to right,
+        #d6e6fe,
+        #d6fcfe
+    );
+
+    /* ========================
+       TYPOGRAPHY
+    ======================== */
+
+    --font-family-base: 'Inter', sans-serif;
+
+    /* Font weights */
+    --font-weight-regular: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Font sizes */
+    --font-size-64: 4rem;
+    --font-size-48: 3rem;
+    --font-size-32: 2rem;
+    --font-size-24: 1.5rem;
+    --font-size-20: 1.25rem;
+    --font-size-16: 1rem;
+    --font-size-14: 0.875rem;
+
+    /* Line heights */
+    --line-height-110: 1.1;
+    --line-height-120: 1.2;
+    --line-height-150: 1.5;
+
+    /* Letter spacing */
+    --letter-spacing-tight: -0.05em;
+    --letter-spacing-normal: 0;
+
+    /* ========================
+       SPACING
+    ======================== */
+
+    --spacing-0: 0;
+    --spacing-100: 0.5rem;
+    --spacing-200: 1rem;
+    --spacing-300: 1.5rem;
+    --spacing-400: 2rem;
+    --spacing-500: 2.5rem;
+    --spacing-600: 3rem;
+    --spacing-700: 3.5rem;
+    --spacing-900: 4.5rem;
+    --spacing-1100: 5.5rem;
+    --spacing-1200: 6rem;
+    --spacing-1300: 6.5rem;
+    --spacing-1600: 8rem;
+    --spacing-1800: 9rem;
+}
