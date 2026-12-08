@@ -7,7 +7,7 @@ import TipsSection from './sections/TipsSection'
 
 function App() {
   return (
-    <main>
+    <main className="main">
       <HeroSection />
       <MeaningSection />
       <TipsSection />

@@ -1,0 +1,47 @@
+.tip-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.tip-card__icon {
+    width: 4rem;
+    height: auto;
+    margin-bottom: var(--spacing-400);
+}
+
+.tip-card__title {
+    font-size: var(--font-size-24);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-120);
+    letter-spacing: var(--letter-spacing-tight);
+    margin-bottom: var(--spacing-300);
+}
+
+/* Tablet */
+
+@media (min-width: 48em) {
+    .tip-card {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-500);
+    }
+
+    .tip-card__icon {
+        margin: 0;
+        flex-shrink: 0;
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 64em) {
+    .tip-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-600);
+        flex: 1;
+        min-width: 0;
+    }
+
+    
+}

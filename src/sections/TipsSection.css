@@ -1,0 +1,27 @@
+.tips {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-500);
+    padding: var(--spacing-700) var(--spacing-300);
+    background: var(--gradient-subtle);
+}
+
+/* Tablet */
+
+@media (min-width: 48em) {
+    .tips {
+        padding: var(--spacing-700) var(--spacing-500);
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 64em) {
+    .tips {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: var(--spacing-900) 10%;
+        gap: var(--spacing-400);
+        border-radius: 2.1875rem;
+    }
+}
