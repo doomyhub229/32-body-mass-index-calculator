@@ -1,0 +1,81 @@
+.meaning {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-600);
+}
+
+.meaning__image {
+    width: 100%;
+    height: auto;
+}
+
+.meaning__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-400);
+    padding: 0 var(--spacing-300);
+}
+
+.meaning__title {
+    font-size: var(--font-size-32);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-110);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+/* Tablet */
+@media (min-width: 48em) {
+    .meaning {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-900);
+        padding-right: var(--spacing-500);
+    }
+
+    .meaning__image {
+        width: 27.188rem;
+        max-width: none;
+        margin-left: -5.5rem;
+        flex-shrink: 0;
+    }
+
+    .meaning__content {
+        padding: 0;
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* Desktop */
+@media (min-width: 64em) {
+    .meaning {
+        padding: var(--spacing-1100) 10%;
+        gap: var(--spacing-1600);
+        position: relative;
+    }
+
+    .meaning::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 11%;
+        width: 5.3125rem;
+        height: 12.5rem;
+        background: url('../assets/images/pattern-curved-line-left.svg') no-repeat center / contain;
+        pointer-events: none;
+    }
+
+    .meaning__image {
+        margin: 0;
+        width: 49%;
+        max-width: 35.25rem;
+    }
+
+    .meaning__content {
+        max-width: 29rem;
+    }
+
+    .meaning__title {
+        font-size: var(--font-size-48);
+    }
+}
