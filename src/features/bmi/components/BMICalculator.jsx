@@ -3,6 +3,7 @@ import { useState } from 'react'
 import './BMICalculator.css'
 import BMIResult from './BMIResult'
 import MeasurementInput from './MeasurementInput'
+
 import {
     calculateMetricBMI,
     calculateImperialBMI,
@@ -12,18 +13,27 @@ import {
     convertPoundsToStones
 } from '../utils/bmiCalculations'
 
+import {
+    validateMetricMeasurements,
+    validateImperialMeasurements
+} from '../utils/bmiValidation'
+
 function BMICalculator() {
     const [measurementSystem, setMeasurementSystem] = useState('metric')
 
     // Metric state
+
     const [height, setHeight] = useState('')
     const [weight, setWeight] = useState('')
 
     // Imperial state
+
     const [heightFeet, setHeightFeet] = useState('')
     const [heightInches, setHeightInches] = useState('')
     const [weightStones, setWeightStones] = useState('')
     const [weightPounds, setWeightPounds] = useState('')
+
+    // Measurement reset
 
     function resetMeasurements() {
         setHeight('')
@@ -33,6 +43,8 @@ function BMICalculator() {
         setWeightStones('')
         setWeightPounds('')
     }
+
+    // Event handlers
 
     function handleMeasurementSystemChange(event) {
         const nextSystem = event.target.value
@@ -67,18 +79,22 @@ function BMICalculator() {
         setWeightPounds(event.target.value)
     }
 
+    // Measurement validation
+
     const isMetric = measurementSystem === 'metric'
 
-    const hasValidMeasurements = isMetric
-        ? Number(height) > 0 && Number(weight) > 0
-        : Number(heightFeet) >= 0 &&
-        Number(heightInches) >= 0 &&
-        Number(weightStones) >= 0 &&
-        Number(weightPounds) >= 0 &&
-        Number(heightFeet) * 12 + Number(heightInches) > 0 &&
-        Number(weightStones) * 14 + Number(weightPounds) > 0
+    const { errors, isValid } = isMetric
+        ? validateMetricMeasurements(height, weight)
+        : validateImperialMeasurements(
+            heightFeet,
+            heightInches,
+            weightStones,
+            weightPounds
+        )
 
-    const bmi = hasValidMeasurements
+    // Derived BMI
+
+    const calculatedBMI = isValid
         ? isMetric
             ? calculateMetricBMI(height, weight)
             : calculateImperialBMI(
@@ -89,9 +105,16 @@ function BMICalculator() {
             )
         : null
 
+    const bmi =
+        Number.isFinite(calculatedBMI) && calculatedBMI > 0
+            ? calculatedBMI
+            : null
+
     const category = bmi !== null
         ? getBMICategory(bmi)
         : null
+
+    // Healthy weight range
 
     const healthyWeightRange = bmi !== null
         ? isMetric
@@ -104,7 +127,11 @@ function BMICalculator() {
 
     let formattedWeightRange = ''
 
-    if (healthyWeightRange) {
+    if (
+        healthyWeightRange &&
+        Number.isFinite(healthyWeightRange.min) &&
+        Number.isFinite(healthyWeightRange.max)
+    ) {
         if (isMetric) {
             formattedWeightRange =
                 `${healthyWeightRange.min.toFixed(1)}kg - ${healthyWeightRange.max.toFixed(1)}kg`
@@ -117,6 +144,8 @@ function BMICalculator() {
         }
     }
 
+    const hasResult = bmi !== null && formattedWeightRange !== ''
+
     return (
         <div className="bmi-calculator">
             <h2 className="bmi-calculator__title">
@@ -126,6 +155,7 @@ function BMICalculator() {
             <form
                 className="bmi-calculator__form"
                 onSubmit={(event) => event.preventDefault()}
+                noValidate
             >
                 <fieldset className="bmi-calculator__units">
                     <legend>Measurement system</legend>
@@ -158,7 +188,7 @@ function BMICalculator() {
                 <div
                     className={`bmi-calculator__measurements bmi-calculator__measurements--${measurementSystem}`}
                 >
-                    {measurementSystem === 'metric' ? (
+                    {isMetric ? (
                         <>
                             <MeasurementInput
                                 id="height"
@@ -166,6 +196,7 @@ function BMICalculator() {
                                 unit="cm"
                                 value={height}
                                 onChange={handleHeightChange}
+                                error={errors.height}
                             />
 
                             <MeasurementInput
@@ -174,6 +205,7 @@ function BMICalculator() {
                                 unit="kg"
                                 value={weight}
                                 onChange={handleWeightChange}
+                                error={errors.weight}
                             />
                         </>
                     ) : (
@@ -190,6 +222,8 @@ function BMICalculator() {
                                         unit="ft"
                                         value={heightFeet}
                                         onChange={handleHeightFeetChange}
+                                        error={errors.heightFeet}
+                                        step="1"
                                         hideLabel
                                     />
 
@@ -199,6 +233,7 @@ function BMICalculator() {
                                         unit="in"
                                         value={heightInches}
                                         onChange={handleHeightInchesChange}
+                                        error={errors.heightInches}
                                         hideLabel
                                     />
                                 </div>
@@ -216,6 +251,8 @@ function BMICalculator() {
                                         unit="st"
                                         value={weightStones}
                                         onChange={handleWeightStonesChange}
+                                        error={errors.weightStones}
+                                        step="1"
                                         hideLabel
                                     />
 
@@ -225,6 +262,7 @@ function BMICalculator() {
                                         unit="lbs"
                                         value={weightPounds}
                                         onChange={handleWeightPoundsChange}
+                                        error={errors.weightPounds}
                                         hideLabel
                                     />
                                 </div>
@@ -235,7 +273,7 @@ function BMICalculator() {
             </form>
 
             <BMIResult
-                bmi={bmi}
+                bmi={hasResult ? bmi : null}
                 category={category}
                 healthyWeightRange={formattedWeightRange}
             />

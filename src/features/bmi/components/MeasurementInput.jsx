@@ -6,8 +6,15 @@ function MeasurementInput({
     unit,
     value,
     onChange,
-    hideLabel = false
+    hideLabel = false,
+    error = '',
+    max,
+    step = 'any'
 }) {
+    const describedBy = error
+        ? `${id}-unit ${id}-error`
+        : `${id}-unit`
+
     return (
         <div className="measurement-input">
             <label
@@ -21,7 +28,11 @@ function MeasurementInput({
                 {label}
             </label>
 
-            <div className="measurement-input__field">
+            <div
+                className={`measurement-input__field${
+                    error ? ' measurement-input__field--invalid' : ''
+                }`}
+            >
                 <input
                     className="measurement-input__control"
                     id={id}
@@ -29,10 +40,12 @@ function MeasurementInput({
                     type="number"
                     placeholder="0"
                     min="0"
-                    step="any"
-                    aria-describedby={`${id}-unit`}
+                    max={max}
+                    step={step}
                     value={value}
                     onChange={onChange}
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={describedBy}
                 />
 
                 <span
@@ -42,6 +55,15 @@ function MeasurementInput({
                     {unit}
                 </span>
             </div>
+
+            {error && (
+                <p
+                    className="measurement-input__error"
+                    id={`${id}-error`}
+                >
+                    {error}
+                </p>
+            )}
         </div>
     )
 }

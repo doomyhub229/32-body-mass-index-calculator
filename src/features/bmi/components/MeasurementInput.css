@@ -75,3 +75,26 @@
     -webkit-appearance: none;
     margin: 0;
 }
+
+/* ========================================
+   Validation States
+======================================== */
+
+.measurement-input__field--invalid,
+.measurement-input__field--invalid:hover {
+    border-color: var(--color-error);
+}
+
+.measurement-input__field--invalid:focus-within {
+    border-color: var(--color-error);
+    outline: 2px solid var(--color-error);
+    outline-offset: 2px;
+}
+
+.measurement-input__error {
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-150);
+    color: var(--color-error);
+    overflow-wrap: anywhere;
+}

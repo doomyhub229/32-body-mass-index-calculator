@@ -16,6 +16,9 @@
    --color-blue-300: #b3d3f1;
    --color-blue-100: #e1e7fe;
 
+   /* Error state */
+   --color-error: #b42318;
+
    /* Gradient */
    --gradient-1: linear-gradient(to right,
          rgba(214, 252, 254, 0) 0%,
