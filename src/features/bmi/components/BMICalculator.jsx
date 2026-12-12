@@ -1,9 +1,17 @@
+import { useState } from 'react'
+
 import './BMICalculator.css'
 import BMIResult from './BMIResult'
 
 import MeasurementInput from './MeasurementInput'
 
 function BMICalculator() {
+
+    const [measurementSystem, setMeasurementSystem] = useState('metric')
+    const [height, setHeight] = useState('')
+    const [weight, setWeight] = useState('')
+    
+
     return (
         <div className="bmi-calculator">
             <h2 className="bmi-calculator__title">
@@ -20,7 +28,8 @@ function BMICalculator() {
                             name="measurement-system"
                             id="metric"
                             value="metric"
-                            defaultChecked
+                            checked={measurementSystem === 'metric'}
+                            onChange={(event) => setMeasurementSystem(event.target.value)}
                         />
                         <label htmlFor="metric">Metric</label>
                     </div>
@@ -31,6 +40,8 @@ function BMICalculator() {
                             name="measurement-system"
                             id="imperial"
                             value="imperial"
+                            checked={measurementSystem === 'imperial'}
+                            onChange={(event) => setMeasurementSystem(event.target.value)}
                         />
                         <label htmlFor="imperial">Imperial</label>
                     </div>
@@ -41,12 +52,16 @@ function BMICalculator() {
                         id="height"
                         label="Height"
                         unit="cm"
+                        value={height}
+                        onChange={(event) => setHeight(event.target.value)}
                     />
 
                     <MeasurementInput
                         id="weight"
                         label="Weight"
                         unit="kg"
+                        value={weight}
+                        onChange={(event) => setWeight(event.target.value)}
                     />
                 </div>
             </form>

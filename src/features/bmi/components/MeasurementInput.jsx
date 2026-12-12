@@ -1,6 +1,6 @@
 import './MeasurementInput.css'
 
-function MeasurementInput({ id, label, unit }) {
+function MeasurementInput({ id, label, unit, value, onChange }) {
     return (
         <div className="measurement-input">
             <label
@@ -20,6 +20,9 @@ function MeasurementInput({ id, label, unit }) {
                     min="0"
                     step="any"
                     aria-describedby={`${id}-unit`}
+                    value={value}
+                    onChange={onChange}
+
                 />
 
                 <span
