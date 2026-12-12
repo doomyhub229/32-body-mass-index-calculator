@@ -1,10 +1,21 @@
 import './MeasurementInput.css'
 
-function MeasurementInput({ id, label, unit, value, onChange }) {
+function MeasurementInput({
+    id,
+    label,
+    unit,
+    value,
+    onChange,
+    hideLabel = false
+}) {
     return (
         <div className="measurement-input">
             <label
-                className="measurement-input__label"
+                className={
+                    hideLabel
+                        ? 'visually-hidden'
+                        : 'measurement-input__label'
+                }
                 htmlFor={id}
             >
                 {label}
@@ -22,7 +33,6 @@ function MeasurementInput({ id, label, unit, value, onChange }) {
                     aria-describedby={`${id}-unit`}
                     value={value}
                     onChange={onChange}
-
                 />
 
                 <span

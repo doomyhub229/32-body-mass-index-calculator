@@ -2,15 +2,62 @@ import { useState } from 'react'
 
 import './BMICalculator.css'
 import BMIResult from './BMIResult'
-
 import MeasurementInput from './MeasurementInput'
 
 function BMICalculator() {
-
     const [measurementSystem, setMeasurementSystem] = useState('metric')
+
+    // Metric state
     const [height, setHeight] = useState('')
     const [weight, setWeight] = useState('')
-    
+
+    // Imperial state
+    const [heightFeet, setHeightFeet] = useState('')
+    const [heightInches, setHeightInches] = useState('')
+    const [weightStones, setWeightStones] = useState('')
+    const [weightPounds, setWeightPounds] = useState('')
+
+    function resetMeasurements() {
+        setHeight('')
+        setWeight('')
+        setHeightFeet('')
+        setHeightInches('')
+        setWeightStones('')
+        setWeightPounds('')
+    }
+
+    function handleMeasurementSystemChange(event) {
+        const nextSystem = event.target.value
+
+        if (nextSystem === measurementSystem) return
+
+        setMeasurementSystem(nextSystem)
+        resetMeasurements()
+    }
+
+    function handleHeightChange(event) {
+        setHeight(event.target.value)
+    }
+
+    function handleWeightChange(event) {
+        setWeight(event.target.value)
+    }
+
+    function handleHeightFeetChange(event) {
+        setHeightFeet(event.target.value)
+    }
+
+    function handleHeightInchesChange(event) {
+        setHeightInches(event.target.value)
+    }
+
+    function handleWeightStonesChange(event) {
+        setWeightStones(event.target.value)
+    }
+
+    function handleWeightPoundsChange(event) {
+        setWeightPounds(event.target.value)
+    }
 
     return (
         <div className="bmi-calculator">
@@ -18,7 +65,10 @@ function BMICalculator() {
                 Enter your details below
             </h2>
 
-            <form className="bmi-calculator__form">
+            <form
+                className="bmi-calculator__form"
+                onSubmit={(event) => event.preventDefault()}
+            >
                 <fieldset className="bmi-calculator__units">
                     <legend>Measurement system</legend>
 
@@ -29,7 +79,7 @@ function BMICalculator() {
                             id="metric"
                             value="metric"
                             checked={measurementSystem === 'metric'}
-                            onChange={(event) => setMeasurementSystem(event.target.value)}
+                            onChange={handleMeasurementSystemChange}
                         />
                         <label htmlFor="metric">Metric</label>
                     </div>
@@ -41,28 +91,88 @@ function BMICalculator() {
                             id="imperial"
                             value="imperial"
                             checked={measurementSystem === 'imperial'}
-                            onChange={(event) => setMeasurementSystem(event.target.value)}
+                            onChange={handleMeasurementSystemChange}
                         />
                         <label htmlFor="imperial">Imperial</label>
                     </div>
                 </fieldset>
 
-                <div className="bmi-calculator__measurements">
-                    <MeasurementInput
-                        id="height"
-                        label="Height"
-                        unit="cm"
-                        value={height}
-                        onChange={(event) => setHeight(event.target.value)}
-                    />
+                <div
+                    className={`bmi-calculator__measurements bmi-calculator__measurements--${measurementSystem}`}
+                >
+                    {measurementSystem === 'metric' ? (
+                        <>
+                            <MeasurementInput
+                                id="height"
+                                label="Height"
+                                unit="cm"
+                                value={height}
+                                onChange={handleHeightChange}
+                            />
 
-                    <MeasurementInput
-                        id="weight"
-                        label="Weight"
-                        unit="kg"
-                        value={weight}
-                        onChange={(event) => setWeight(event.target.value)}
-                    />
+                            <MeasurementInput
+                                id="weight"
+                                label="Weight"
+                                unit="kg"
+                                value={weight}
+                                onChange={handleWeightChange}
+                            />
+                        </>
+                    ) : (
+                        <>
+                            <fieldset className="bmi-calculator__group">
+                                <legend className="bmi-calculator__group-label">
+                                    Height
+                                </legend>
+
+                                <div className="bmi-calculator__pair">
+                                    <MeasurementInput
+                                        id="height-feet"
+                                        label="Height (feet)"
+                                        unit="ft"
+                                        value={heightFeet}
+                                        onChange={handleHeightFeetChange}
+                                        hideLabel
+                                    />
+
+                                    <MeasurementInput
+                                        id="height-inches"
+                                        label="Height (inches)"
+                                        unit="in"
+                                        value={heightInches}
+                                        onChange={handleHeightInchesChange}
+                                        hideLabel
+                                    />
+                                </div>
+                            </fieldset>
+
+                            <fieldset className="bmi-calculator__group">
+                                <legend className="bmi-calculator__group-label">
+                                    Weight
+                                </legend>
+
+                                <div className="bmi-calculator__pair">
+                                    <MeasurementInput
+                                        id="weight-stones"
+                                        label="Weight (stones)"
+                                        unit="st"
+                                        value={weightStones}
+                                        onChange={handleWeightStonesChange}
+                                        hideLabel
+                                    />
+
+                                    <MeasurementInput
+                                        id="weight-pounds"
+                                        label="Weight (pounds)"
+                                        unit="lbs"
+                                        value={weightPounds}
+                                        onChange={handleWeightPoundsChange}
+                                        hideLabel
+                                    />
+                                </div>
+                            </fieldset>
+                        </>
+                    )}
                 </div>
             </form>
 
