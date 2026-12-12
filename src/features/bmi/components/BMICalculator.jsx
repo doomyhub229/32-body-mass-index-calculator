@@ -1,150 +1,21 @@
-import { useState } from 'react'
-
 import './BMICalculator.css'
+
 import BMIResult from './BMIResult'
 import MeasurementInput from './MeasurementInput'
-
-import {
-    calculateMetricBMI,
-    calculateImperialBMI,
-    getBMICategory,
-    getMetricHealthyWeightRange,
-    getImperialHealthyWeightRange,
-    convertPoundsToStones
-} from '../utils/bmiCalculations'
-
-import {
-    validateMetricMeasurements,
-    validateImperialMeasurements
-} from '../utils/bmiValidation'
+import { useBMICalculator } from '../hooks/useBMICalculator'
 
 function BMICalculator() {
-    const [measurementSystem, setMeasurementSystem] = useState('metric')
-
-    // Metric state
-
-    const [height, setHeight] = useState('')
-    const [weight, setWeight] = useState('')
-
-    // Imperial state
-
-    const [heightFeet, setHeightFeet] = useState('')
-    const [heightInches, setHeightInches] = useState('')
-    const [weightStones, setWeightStones] = useState('')
-    const [weightPounds, setWeightPounds] = useState('')
-
-    // Measurement reset
-
-    function resetMeasurements() {
-        setHeight('')
-        setWeight('')
-        setHeightFeet('')
-        setHeightInches('')
-        setWeightStones('')
-        setWeightPounds('')
-    }
-
-    // Event handlers
-
-    function handleMeasurementSystemChange(event) {
-        const nextSystem = event.target.value
-
-        if (nextSystem === measurementSystem) return
-
-        setMeasurementSystem(nextSystem)
-        resetMeasurements()
-    }
-
-    function handleHeightChange(event) {
-        setHeight(event.target.value)
-    }
-
-    function handleWeightChange(event) {
-        setWeight(event.target.value)
-    }
-
-    function handleHeightFeetChange(event) {
-        setHeightFeet(event.target.value)
-    }
-
-    function handleHeightInchesChange(event) {
-        setHeightInches(event.target.value)
-    }
-
-    function handleWeightStonesChange(event) {
-        setWeightStones(event.target.value)
-    }
-
-    function handleWeightPoundsChange(event) {
-        setWeightPounds(event.target.value)
-    }
-
-    // Measurement validation
-
-    const isMetric = measurementSystem === 'metric'
-
-    const { errors, isValid } = isMetric
-        ? validateMetricMeasurements(height, weight)
-        : validateImperialMeasurements(
-            heightFeet,
-            heightInches,
-            weightStones,
-            weightPounds
-        )
-
-    // Derived BMI
-
-    const calculatedBMI = isValid
-        ? isMetric
-            ? calculateMetricBMI(height, weight)
-            : calculateImperialBMI(
-                heightFeet,
-                heightInches,
-                weightStones,
-                weightPounds
-            )
-        : null
-
-    const bmi =
-        Number.isFinite(calculatedBMI) && calculatedBMI > 0
-            ? calculatedBMI
-            : null
-
-    const category = bmi !== null
-        ? getBMICategory(bmi)
-        : null
-
-    // Healthy weight range
-
-    const healthyWeightRange = bmi !== null
-        ? isMetric
-            ? getMetricHealthyWeightRange(height)
-            : getImperialHealthyWeightRange(
-                heightFeet,
-                heightInches
-            )
-        : null
-
-    let formattedWeightRange = ''
-
-    if (
-        healthyWeightRange &&
-        Number.isFinite(healthyWeightRange.min) &&
-        Number.isFinite(healthyWeightRange.max)
-    ) {
-        if (isMetric) {
-            formattedWeightRange =
-                `${healthyWeightRange.min.toFixed(1)}kg - ${healthyWeightRange.max.toFixed(1)}kg`
-        } else {
-            const min = convertPoundsToStones(healthyWeightRange.min)
-            const max = convertPoundsToStones(healthyWeightRange.max)
-
-            formattedWeightRange =
-                `${min.stones}st ${min.pounds}lbs - ${max.stones}st ${max.pounds}lbs`
-        }
-    }
-
-    const hasResult = bmi !== null && formattedWeightRange !== ''
+    const {
+        measurementSystem,
+        measurements,
+        isMetric,
+        errors,
+        bmi,
+        category,
+        healthyWeightRange,
+        handleMeasurementSystemChange,
+        handleMeasurementChange
+    } = useBMICalculator()
 
     return (
         <div className="bmi-calculator">
@@ -166,9 +37,10 @@ function BMICalculator() {
                             name="measurement-system"
                             id="metric"
                             value="metric"
-                            checked={measurementSystem === 'metric'}
+                            checked={isMetric}
                             onChange={handleMeasurementSystemChange}
                         />
+
                         <label htmlFor="metric">Metric</label>
                     </div>
 
@@ -178,9 +50,10 @@ function BMICalculator() {
                             name="measurement-system"
                             id="imperial"
                             value="imperial"
-                            checked={measurementSystem === 'imperial'}
+                            checked={!isMetric}
                             onChange={handleMeasurementSystemChange}
                         />
+
                         <label htmlFor="imperial">Imperial</label>
                     </div>
                 </fieldset>
@@ -192,19 +65,21 @@ function BMICalculator() {
                         <>
                             <MeasurementInput
                                 id="height"
+                                name="height"
                                 label="Height"
                                 unit="cm"
-                                value={height}
-                                onChange={handleHeightChange}
+                                value={measurements.height}
+                                onChange={handleMeasurementChange}
                                 error={errors.height}
                             />
 
                             <MeasurementInput
                                 id="weight"
+                                name="weight"
                                 label="Weight"
                                 unit="kg"
-                                value={weight}
-                                onChange={handleWeightChange}
+                                value={measurements.weight}
+                                onChange={handleMeasurementChange}
                                 error={errors.weight}
                             />
                         </>
@@ -218,10 +93,11 @@ function BMICalculator() {
                                 <div className="bmi-calculator__pair">
                                     <MeasurementInput
                                         id="height-feet"
+                                        name="heightFeet"
                                         label="Height (feet)"
                                         unit="ft"
-                                        value={heightFeet}
-                                        onChange={handleHeightFeetChange}
+                                        value={measurements.heightFeet}
+                                        onChange={handleMeasurementChange}
                                         error={errors.heightFeet}
                                         step="1"
                                         hideLabel
@@ -229,10 +105,11 @@ function BMICalculator() {
 
                                     <MeasurementInput
                                         id="height-inches"
+                                        name="heightInches"
                                         label="Height (inches)"
                                         unit="in"
-                                        value={heightInches}
-                                        onChange={handleHeightInchesChange}
+                                        value={measurements.heightInches}
+                                        onChange={handleMeasurementChange}
                                         error={errors.heightInches}
                                         hideLabel
                                     />
@@ -247,10 +124,11 @@ function BMICalculator() {
                                 <div className="bmi-calculator__pair">
                                     <MeasurementInput
                                         id="weight-stones"
+                                        name="weightStones"
                                         label="Weight (stones)"
                                         unit="st"
-                                        value={weightStones}
-                                        onChange={handleWeightStonesChange}
+                                        value={measurements.weightStones}
+                                        onChange={handleMeasurementChange}
                                         error={errors.weightStones}
                                         step="1"
                                         hideLabel
@@ -258,10 +136,11 @@ function BMICalculator() {
 
                                     <MeasurementInput
                                         id="weight-pounds"
+                                        name="weightPounds"
                                         label="Weight (pounds)"
                                         unit="lbs"
-                                        value={weightPounds}
-                                        onChange={handleWeightPoundsChange}
+                                        value={measurements.weightPounds}
+                                        onChange={handleMeasurementChange}
                                         error={errors.weightPounds}
                                         hideLabel
                                     />
@@ -273,9 +152,9 @@ function BMICalculator() {
             </form>
 
             <BMIResult
-                bmi={hasResult ? bmi : null}
+                bmi={bmi}
                 category={category}
-                healthyWeightRange={formattedWeightRange}
+                healthyWeightRange={healthyWeightRange}
             />
         </div>
     )

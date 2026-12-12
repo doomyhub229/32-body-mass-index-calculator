@@ -2,6 +2,7 @@ import './MeasurementInput.css'
 
 function MeasurementInput({
     id,
+    name = id,
     label,
     unit,
     value,
@@ -36,7 +37,7 @@ function MeasurementInput({
                 <input
                     className="measurement-input__control"
                     id={id}
-                    name={id}
+                    name={name}
                     type="number"
                     placeholder="0"
                     min="0"
