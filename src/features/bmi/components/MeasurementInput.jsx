@@ -1,5 +1,14 @@
 import './MeasurementInput.css'
 
+const unitDescriptions = {
+    cm: 'centimeters',
+    kg: 'kilograms',
+    ft: 'feet',
+    in: 'inches',
+    st: 'stones',
+    lbs: 'pounds'
+}
+
 function MeasurementInput({
     id,
     name = id,
@@ -51,9 +60,16 @@ function MeasurementInput({
 
                 <span
                     className="measurement-input__unit"
-                    id={`${id}-unit`}
+                    aria-hidden="true"
                 >
                     {unit}
+                </span>
+
+                <span
+                    className="visually-hidden"
+                    id={`${id}-unit`}
+                >
+                    {unitDescriptions[unit] ?? unit}
                 </span>
             </div>
 

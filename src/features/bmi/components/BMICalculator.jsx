@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 import './BMICalculator.css'
 
 import BMIResult from './BMIResult'
@@ -5,6 +7,8 @@ import MeasurementInput from './MeasurementInput'
 import { useBMICalculator } from '../hooks/useBMICalculator'
 
 function BMICalculator() {
+    const titleId = useId()
+
     const {
         measurementSystem,
         measurements,
@@ -19,17 +23,23 @@ function BMICalculator() {
 
     return (
         <div className="bmi-calculator">
-            <h2 className="bmi-calculator__title">
+            <h2
+                id={titleId}
+                className="bmi-calculator__title"
+            >
                 Enter your details below
             </h2>
 
             <form
                 className="bmi-calculator__form"
+                aria-labelledby={titleId}
                 onSubmit={(event) => event.preventDefault()}
                 noValidate
             >
                 <fieldset className="bmi-calculator__units">
-                    <legend>Measurement system</legend>
+                    <legend className="visually-hidden">
+                        Measurement system
+                    </legend>
 
                     <div className="bmi-calculator__unit">
                         <input
