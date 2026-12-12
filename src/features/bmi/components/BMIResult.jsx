@@ -1,16 +1,40 @@
 import './BMIResult.css'
 
-function BMIResult() {
-    return (
-        <div className="bmi-result">
-            <h3 className="bmi-result__title">
-                Welcome!
-            </h3>
+function BMIResult({ bmi, category, healthyWeightRange }) {
+    const hasResult = bmi !== null
 
-            <p className="bmi-result__description">
-                Enter your height and weight and you’ll see
-                your BMI result here
-            </p>
+    return (
+        <div className={`bmi-result ${hasResult ? 'bmi-result--active' : ''}`}>
+            {hasResult ? (
+                <>
+                    <div className="bmi-result__summary">
+                        <h3 className="bmi-result__label">
+                            Your BMI is...
+                        </h3>
+
+                        <p className="bmi-result__value">
+                            {bmi.toFixed(1)}
+                        </p>
+                    </div>
+
+                    <p className="bmi-result__description">
+                        Your BMI category is {category}. Your healthy
+                        weight range is{' '}
+                        <strong>{healthyWeightRange}.</strong>
+                    </p>
+                </>
+            ) : (
+                <>
+                    <h3 className="bmi-result__title">
+                        Welcome!
+                    </h3>
+
+                    <p className="bmi-result__description">
+                        Enter your height and weight and you’ll see
+                        your BMI result here.
+                    </p>
+                </>
+            )}
         </div>
     )
 }

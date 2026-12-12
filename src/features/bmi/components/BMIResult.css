@@ -1,4 +1,6 @@
-/* Mobile First */
+/* ========================================
+   BMI Result — Base
+======================================== */
 
 .bmi-result {
     display: flex;
@@ -7,12 +9,16 @@
     padding: var(--spacing-400);
     background: linear-gradient(
         90deg,
-        #345ff6,
-        #587dff
+        var(--color-blue-500),
+        #365fd8
     );
     border-radius: 1rem;
     color: var(--color-white);
 }
+
+/* ========================================
+   Welcome State
+======================================== */
 
 .bmi-result__title {
     font-size: var(--font-size-24);
@@ -22,16 +28,78 @@
     color: var(--color-white);
 }
 
+/* ========================================
+   Active Result State
+======================================== */
+
+.bmi-result--active {
+    gap: var(--spacing-300);
+}
+
+.bmi-result__summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-100);
+    min-width: 0;
+}
+
+.bmi-result__label {
+    font-size: var(--font-size-16);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-150);
+    color: var(--color-white);
+}
+
+.bmi-result__value {
+    font-size: var(--font-size-48);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-110);
+    letter-spacing: var(--letter-spacing-tight);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Description
+======================================== */
+
 .bmi-result__description {
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-150);
 }
 
-/* Tablet & Desktop */
+.bmi-result__description strong {
+    font-weight: var(--font-weight-bold);
+}
+
+/* ========================================
+   Tablet — 768px
+======================================== */
 
 @media (min-width: 48em) {
     .bmi-result {
         border-radius: 1rem 6rem 6rem 1rem;
+    }
+
+    .bmi-result--active {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .bmi-result__summary,
+    .bmi-result--active .bmi-result__description {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+/* ========================================
+   Desktop — 1024px
+======================================== */
+
+@media (min-width: 64em) {
+    .bmi-result__value {
+        font-size: var(--font-size-64);
     }
 }

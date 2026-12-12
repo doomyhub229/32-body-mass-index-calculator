@@ -3,6 +3,14 @@ import { useState } from 'react'
 import './BMICalculator.css'
 import BMIResult from './BMIResult'
 import MeasurementInput from './MeasurementInput'
+import {
+    calculateMetricBMI,
+    calculateImperialBMI,
+    getBMICategory,
+    getMetricHealthyWeightRange,
+    getImperialHealthyWeightRange,
+    convertPoundsToStones
+} from '../utils/bmiCalculations'
 
 function BMICalculator() {
     const [measurementSystem, setMeasurementSystem] = useState('metric')
@@ -57,6 +65,56 @@ function BMICalculator() {
 
     function handleWeightPoundsChange(event) {
         setWeightPounds(event.target.value)
+    }
+
+    const isMetric = measurementSystem === 'metric'
+
+    const hasValidMeasurements = isMetric
+        ? Number(height) > 0 && Number(weight) > 0
+        : Number(heightFeet) >= 0 &&
+        Number(heightInches) >= 0 &&
+        Number(weightStones) >= 0 &&
+        Number(weightPounds) >= 0 &&
+        Number(heightFeet) * 12 + Number(heightInches) > 0 &&
+        Number(weightStones) * 14 + Number(weightPounds) > 0
+
+    const bmi = hasValidMeasurements
+        ? isMetric
+            ? calculateMetricBMI(height, weight)
+            : calculateImperialBMI(
+                heightFeet,
+                heightInches,
+                weightStones,
+                weightPounds
+            )
+        : null
+
+    const category = bmi !== null
+        ? getBMICategory(bmi)
+        : null
+
+    const healthyWeightRange = bmi !== null
+        ? isMetric
+            ? getMetricHealthyWeightRange(height)
+            : getImperialHealthyWeightRange(
+                heightFeet,
+                heightInches
+            )
+        : null
+
+    let formattedWeightRange = ''
+
+    if (healthyWeightRange) {
+        if (isMetric) {
+            formattedWeightRange =
+                `${healthyWeightRange.min.toFixed(1)}kg - ${healthyWeightRange.max.toFixed(1)}kg`
+        } else {
+            const min = convertPoundsToStones(healthyWeightRange.min)
+            const max = convertPoundsToStones(healthyWeightRange.max)
+
+            formattedWeightRange =
+                `${min.stones}st ${min.pounds}lbs - ${max.stones}st ${max.pounds}lbs`
+        }
     }
 
     return (
@@ -176,7 +234,11 @@ function BMICalculator() {
                 </div>
             </form>
 
-            <BMIResult />
+            <BMIResult
+                bmi={bmi}
+                category={category}
+                healthyWeightRange={formattedWeightRange}
+            />
         </div>
     )
 }
