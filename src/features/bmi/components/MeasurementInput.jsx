@@ -1,4 +1,5 @@
 import './MeasurementInput.css'
+import { useDebouncedValue } from '../hooks/useDebouncedValue'
 
 const unitDescriptions = {
     cm: 'centimeters',
@@ -24,6 +25,12 @@ function MeasurementInput({
     const describedBy = error
         ? `${id}-unit ${id}-error`
         : `${id}-unit`
+
+    const errorAnnouncement = error
+        ? `${label}: ${error}`
+        : ''
+
+    const debouncedError = useDebouncedValue(errorAnnouncement)
 
     return (
         <div className="measurement-input">
@@ -81,6 +88,14 @@ function MeasurementInput({
                     {error}
                 </p>
             )}
+
+            <div
+                className="visually-hidden"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+                {error ? debouncedError : ''}
+            </div>
         </div>
     )
 }
