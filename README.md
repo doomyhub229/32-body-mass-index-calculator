@@ -67,8 +67,6 @@ This calculator is intended for educational purposes. BMI is a general screening
 - Repository URL: [GitHub Repository](https://github.com/doomyhub229/32-body-mass-index-calculator)
 - Live Site URL: [GitHub Pages](https://doomyhub229.github.io/32-body-mass-index-calculator/)
 
-The live site will become available after a successful deployment.
-
 ### Features
 
 #### User interface
@@ -159,13 +157,56 @@ These results represent the latest verified local testing and production build.
 
 Coverage percentages refer to the tested BMI module rather than the entire application.
 
+
 ### Lighthouse results
 
-Lighthouse Mobile and Desktop audits are part of the project's quality assurance process.
+The deployed application was audited using Google Chrome
+Lighthouse 13.5.0 on December 14, 2026.
 
-Exact production Lighthouse scores will be documented after deployment and verification of the live website.
+Both mobile and desktop audits achieved the maximum score
+in all four categories.
 
-Automated accessibility scores do not guarantee full WCAG compliance.
+| Category | Mobile | Desktop |
+|---|---:|---:|
+| Performance | 100/100 | 100/100 |
+| Accessibility | 100/100 | 100/100 |
+| Best Practices | 100/100 | 100/100 |
+| SEO | 100/100 | 100/100 |
+| **Average** | **100/100** | **100/100** |
+
+#### Mobile performance metrics
+
+| Metric | Result |
+|---|---:|
+| First Contentful Paint (FCP) | 1.3 s |
+| Largest Contentful Paint (LCP) | 1.3 s |
+| Total Blocking Time (TBT) | 0 ms |
+| Cumulative Layout Shift (CLS) | 0.021 |
+| Speed Index (SI) | 1.3 s |
+
+#### Testing environment
+
+- Lighthouse 13.5.0.
+- Chromium 158.0.0.0.
+- Simulated Moto G Power device.
+- Slow 4G network throttling.
+- Initial page load.
+- Production deployment on GitHub Pages.
+
+All recorded mobile performance metrics were within
+the good performance range during the audit.
+
+Lighthouse identified additional optimization opportunities,
+including cache lifetimes, image delivery, explicit image
+dimensions, and JavaScript delivery.
+
+These results represent the recorded Lighthouse audits.
+Scores may vary depending on the device, network conditions,
+browser, and testing environment.
+
+Automated accessibility scores do not guarantee full WCAG
+compliance and do not replace manual accessibility testing.
+
 
 ## My process
 
@@ -1170,7 +1211,7 @@ The application passed the following local checks before deployment preparation:
 
 ## Deployment
 
-The project is configured for deployment using GitHub Pages and GitHub Actions.
+The application is deployed using GitHub Pages and GitHub Actions.
 
 ### Vite configuration
 
