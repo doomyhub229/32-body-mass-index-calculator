@@ -46,9 +46,8 @@ function MeasurementInput({
             </label>
 
             <div
-                className={`measurement-input__field${
-                    error ? ' measurement-input__field--invalid' : ''
-                }`}
+                className={`measurement-input__field${error ? ' measurement-input__field--invalid' : ''
+                    }`}
             >
                 <input
                     className="measurement-input__control"
@@ -94,7 +93,9 @@ function MeasurementInput({
                 aria-live="polite"
                 aria-atomic="true"
             >
-                {error ? debouncedError : ''}
+                {debouncedError === errorAnnouncement
+                    ? debouncedError
+                    : ''}
             </div>
         </div>
     )

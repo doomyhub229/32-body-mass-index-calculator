@@ -128,8 +128,7 @@ describe('BMIResult', () => {
 
         expect(screen.getByText('23.1')).toBeVisible()
 
-        expect(liveRegion)
-            .toHaveTextContent('BMI result is not available.')
+        expect(liveRegion).toBeEmptyDOMElement()
 
         act(() => {
             vi.advanceTimersByTime(700)
@@ -152,5 +151,51 @@ describe('BMIResult', () => {
 
         expect(screen.queryByText('23.1'))
             .not.toBeInTheDocument()
+    })
+
+    it.each([
+        [18.49, 'underweight'],
+        [24.99, 'healthy weight'],
+        [29.99, 'overweight']
+    ])('preserves BMI precision near category boundaries', (
+        bmi,
+        category
+    ) => {
+        render(
+            <BMIResult
+                bmi={bmi}
+                category={category}
+                healthyWeightRange="59.9kg - 80.7kg"
+            />
+        )
+
+        expect(
+            screen.getByText(String(bmi), { selector: 'p' })
+        ).toBeVisible()
+    })
+
+    it('clears outdated announcements immediately after reset', () => {
+        vi.useFakeTimers()
+
+        const { container, rerender } = render(
+            <BMIResult {...validResult} />
+        )
+
+        const liveRegion = container.querySelector(
+            '[aria-live="polite"]'
+        )
+
+        expect(liveRegion).toHaveTextContent('Your BMI is 23.1.')
+
+        rerender(<BMIResult {...emptyResult} />)
+
+        expect(liveRegion).toBeEmptyDOMElement()
+
+        act(() => {
+            vi.advanceTimersByTime(700)
+        })
+
+        expect(liveRegion)
+            .toHaveTextContent('BMI result is not available.')
     })
 })

@@ -1,11 +1,14 @@
 import './BMIResult.css'
+
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
+import { formatBMI } from '../utils/bmiCalculations'
 
 function BMIResult({ bmi, category, healthyWeightRange }) {
     const hasResult = bmi !== null
+    const formattedBMI = hasResult ? formatBMI(bmi) : ''
 
     const announcement = hasResult
-        ? `Your BMI is ${bmi.toFixed(1)}. Your BMI category is ${category}. Your healthy weight range is ${healthyWeightRange}.`
+        ? `Your BMI is ${formattedBMI}. Your BMI category is ${category}. Your healthy weight range is ${healthyWeightRange}.`
         : 'BMI result is not available.'
 
     const debouncedAnnouncement = useDebouncedValue(announcement)
@@ -13,7 +16,9 @@ function BMIResult({ bmi, category, healthyWeightRange }) {
     return (
         <>
             <div
-                className={`bmi-result${hasResult ? ' bmi-result--active' : ''}`}
+                className={`bmi-result${
+                    hasResult ? ' bmi-result--active' : ''
+                }`}
             >
                 {hasResult ? (
                     <>
@@ -23,7 +28,7 @@ function BMIResult({ bmi, category, healthyWeightRange }) {
                             </h3>
 
                             <p className="bmi-result__value">
-                                {bmi.toFixed(1)}
+                                {formattedBMI}
                             </p>
                         </div>
 
@@ -52,7 +57,9 @@ function BMIResult({ bmi, category, healthyWeightRange }) {
                 aria-live="polite"
                 aria-atomic="true"
             >
-                {debouncedAnnouncement}
+                {debouncedAnnouncement === announcement
+                    ? debouncedAnnouncement
+                    : ''}
             </div>
         </>
     )

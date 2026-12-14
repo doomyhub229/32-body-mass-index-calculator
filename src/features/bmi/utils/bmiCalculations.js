@@ -61,3 +61,12 @@ export function convertPoundsToStones(totalPounds) {
     }
 }
 
+export function formatBMI(bmi) {
+    const roundedBMI = Number(bmi.toFixed(1))
+
+    if (getBMICategory(bmi) !== getBMICategory(roundedBMI)) {
+        return String(bmi)
+    }
+
+    return bmi.toFixed(1)
+}

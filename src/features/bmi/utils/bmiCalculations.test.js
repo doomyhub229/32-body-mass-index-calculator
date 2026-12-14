@@ -6,7 +6,8 @@ import {
     getBMICategory,
     getMetricHealthyWeightRange,
     getImperialHealthyWeightRange,
-    convertPoundsToStones
+    convertPoundsToStones,
+    formatBMI
 } from './bmiCalculations'
 
 describe('calculateMetricBMI', () => {
@@ -116,5 +117,22 @@ describe('convertPoundsToStones', () => {
             stones: 0,
             pounds: 0
         })
+    })
+})
+
+describe('formatBMI', () => {
+    it.each([
+        [23.148, '23.1'],
+        [18.49, '18.49'],
+        [18.5, '18.5'],
+        [24.99, '24.99'],
+        [25, '25.0'],
+        [29.99, '29.99'],
+        [30, '30.0'],
+        [18.4999, '18.4999'],
+        [24.9999, '24.9999'],
+        [29.9999, '29.9999']
+    ])('formats BMI %s as %s', (bmi, expected) => {
+        expect(formatBMI(bmi)).toBe(expected)
     })
 })
